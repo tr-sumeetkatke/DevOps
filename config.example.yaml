@@ -1,0 +1,175 @@
+# Deployment Configuration
+# Copy this to config.yaml and fill in your details
+# config.yaml is gitignored - never commit passwords
+
+# Default branch to deploy (can be overridden via CLI)
+default_branch: "kys_af_cr"
+
+# Environments
+environments:
+  nova1:
+    gateway:
+      host: "3.110.170.14"
+      user: "ubuntu"
+      password: "CHANGE_ME"  # Or leave blank to prompt at runtime
+    sudo_prefix: "sudo"
+    web_app:
+      repo_path: "/repos/web_app/"
+      rsync_from: "/repos/web_app/System/"
+      rsync_to: "/System/"
+      rsync_exclude_file: "/repos/devops/Gateway/scripts/rsync-exclude-file.txt"
+    drogon:
+      repo_path: "/repos/jobs/"
+      rsync_from: "/repos/jobs/drogon/"
+      rsync_to: "/drogon/"
+      push_script: "/root/drogon_push.sh /drogon"
+      drogon_ssh_alias: "drogon-beta"
+      restart_cmd: "source /drogonenv/bin/activate && sudo service celeryd restart"
+    react:
+      ssh_alias: "react-beta"
+      repo_path: "/home/ubuntu/react_app_web"
+      port: 3001
+      tmux_session: "react-nova1"
+      build_cmd: "rm -rf .next && npm run build && npm start -- --port 3001"
+    django:
+      ssh_alias: "react-beta"  # same server as react
+      repo_path: "/home/ubuntu/django_app"
+      port: 8001
+      tmux_session: "django-nova1"
+      run_cmd: "python3 manage.py runserver 0.0.0.0:8001"
+
+  nova2:
+    gateway:
+      host: "13.203.80.149"
+      user: "ubuntu"
+      password: "CHANGE_ME"
+    sudo_prefix: "sudo"
+    web_app:
+      repo_path: "/repos/web_app/"
+      rsync_from: "/repos/web_app/System/"
+      rsync_to: "/System/"
+      rsync_exclude_file: "/repos/devops/Gateway/scripts/rsync-exclude-file.txt"
+    drogon:
+      repo_path: "/repos/jobs/"
+      rsync_from: "/repos/jobs/drogon/"
+      rsync_to: "/drogon/"
+      push_script: "/root/drogon_push.sh /drogon"
+      drogon_ssh_alias: "drogon-beta"
+      restart_cmd: "source /drogonenv/bin/activate && sudo service celeryd restart"
+    react:
+      ssh_alias: "react-beta"
+      repo_path: "/home/ubuntu/react_app_web2"
+      port: 3002
+      tmux_session: "react-nova2"
+      build_cmd: "rm -rf .next && npm run build && npm start -- --port 3002"
+    django:
+      ssh_alias: "react-beta"
+      repo_path: "/home/ubuntu/django_app2"
+      port: 8002
+      tmux_session: "django-nova2"
+      run_cmd: "python3 manage.py runserver 0.0.0.0:8002"
+
+  nova3:
+    gateway:
+      host: "3.111.43.149"
+      user: "ubuntu"
+      password: "CHANGE_ME"
+    sudo_prefix: "sudo"
+    web_app:
+      repo_path: "/repos/web_app/"
+      rsync_from: "/repos/web_app/System/"
+      rsync_to: "/System/"
+      rsync_exclude_file: "/repos/devops/Gateway/scripts/rsync-exclude-file.txt"
+    drogon:
+      repo_path: "/repos/jobs/"
+      rsync_from: "/repos/jobs/drogon/"
+      rsync_to: "/drogon/"
+      push_script: "/root/drogon_push.sh /drogon"
+      drogon_ssh_alias: "drogon-beta"
+      restart_cmd: "source /drogonenv/bin/activate && sudo service celeryd restart"
+    react:
+      ssh_alias: "react-beta"
+      repo_path: "/home/ubuntu/react_app_web3"
+      port: 3003
+      tmux_session: "react-nova3"
+      build_cmd: "rm -rf .next && npm run build && npm start -- --port 3003"
+    django:
+      ssh_alias: "react-beta"
+      repo_path: "/home/ubuntu/django_app3"
+      port: 8003
+      tmux_session: "django-nova3"
+      run_cmd: "python3 manage.py runserver 0.0.0.0:8003"
+
+  internal:
+    gateway:
+      host: "13.127.150.212"
+      user: "root"
+      password: "CHANGE_ME"
+    sudo_prefix: ""  # root user, no sudo needed
+    web_app:
+      repo_path: "/repos/web_app/"
+      rsync_from: "/repos/web_app/System/"
+      rsync_to: "/System/"
+      rsync_exclude_file: "/repos/devops/Gateway/scripts/rsync-exclude-file.txt"
+    drogon:
+      repo_path: "/repos/jobs/"
+      rsync_from: "/repos/jobs/drogon/"
+      rsync_to: "/drogon/"
+      push_script: "/root/drogon_push.sh /drogon"
+      drogon_ssh_alias: "drogon-internal"
+      restart_cmd: "source /drogonenv/bin/activate && sudo service celeryd restart"
+    react:
+      ssh_alias: "react-internal"
+      repo_path: "/home/ubuntu/react_app_web"
+      port: 3000
+      # Internal uses pm2 instead of tmux
+      use_pm2: true
+      pm2_restart_cmd: "sudo service pm2-root restart"
+    django:
+      ssh_alias: "react-internal"
+      repo_path: "/home/ubuntu/django_app"
+      port: 8000
+      tmux_session: "django-internal"
+      run_cmd: "python3 manage.py runserver 0.0.0.0:8000"
+
+  # Legacy environments (optional)
+  legacy1:
+    gateway:
+      host: "3.6.237.109"
+      user: "root"
+      password: "Toprankers@2026"
+    sudo_prefix: ""
+    web_app:
+      repo_path: "/repos/web_app/"
+      rsync_from: "/repos/web_app/System/"
+      rsync_to: "/System/"
+      rsync_exclude_file: "/repos/devops/Gateway/scripts/rsync-exclude-file.txt"
+    drogon:
+      repo_path: "/repos/jobs/"
+      rsync_from: "/repos/jobs/drogon/"
+      rsync_to: "/drogon/"
+      push_script: "/root/drogon_push.sh /drogon"
+      drogon_ssh_alias: "drogon-beta"
+      restart_cmd: "source /drogonenv/bin/activate && sudo service celeryd restart"
+    react:
+      # Legacy: direct SSH (not via gateway jump)
+      direct_ssh: true
+      host: "13.207.59.176"
+      user: "ubuntu"
+      password: "Toprankers@2026"
+      repo_path: "/home/ubuntu/react_app_web"
+      port: 3000
+      # React + Django share one tmux session with separate windows
+      shared_tmux_session: "legacy1-apps"
+      tmux_window: "react"
+      build_cmd: "rm -rf .next && npm run build && npm start -- --port 3000"
+    django:
+      direct_ssh: true
+      host: "13.207.59.176"
+      user: "ubuntu"
+      password: "Toprankers@2026"
+      repo_path: "/home/ubuntu/django_app"
+      port: 8000
+      shared_tmux_session: "legacy1-apps"
+      tmux_window: "django"
+      run_cmd: "python3 manage.py runserver 8000"
